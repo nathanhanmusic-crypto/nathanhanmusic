@@ -750,6 +750,17 @@
         body.light-mode .hero-btn.primary { background: #111111; border-color: #111111; color: #ffffff; }
 
         .feat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; max-width: 1100px; }
+        .story { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px; max-width: 1100px; margin-bottom: 48px; }
+        .story-video { aspect-ratio: 16 / 9; }
+        .story-video iframe { width: 100%; height: 100%; border: 0; }
+        .story-steps { list-style: none; padding: 0; font-size: 14px; line-height: 1.6; }
+        .story-steps li { margin-bottom: 12px; }
+        .story-steps b { display: block; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.6; }
+        .story-press { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+        .story-press a { display: block; padding: 16px; border: 1px solid rgba(128,128,128,0.35); color: inherit; text-decoration: none; }
+        .story-press a:hover { border-color: currentColor; }
+        .story-press strong { display: block; font-weight: 500; margin-bottom: 4px; }
+        @media (max-width: 768px) { .story { grid-template-columns: minmax(0, 1fr); } }
         .latest { display: grid; grid-template-columns: minmax(0, 340px) 1fr; gap: 28px; align-items: end; max-width: 1100px; margin-bottom: 40px; }
         .latest .feat-cover, .latest iframe { margin-bottom: 0; }
         .latest h3 { font-family: 'DM Serif Display', serif; font-size: 30px; margin-bottom: 8px; }
@@ -1112,6 +1123,24 @@
                         <h3>Not for Everything</h3>
                         <div class="meta">Nayun Kim</div>
                         <div class="meta feat-role">Songwriter · Producer · Arranger · Performer · Mixing · Mastering</div>
+                    </div>
+                </div>
+                <div class="story">
+                    <div class="story-video"><iframe src="https://www.youtube-nocookie.com/embed/H2BQit5Gq70" title="Nayun Kim - Not for Everything Official M/V" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+                    <div>
+                        <div class="meta latest-tag"><span class="lang-en">From first message to release</span><span class="lang-kr" style="display:none;">첫 연락부터 발매까지</span></div>
+                        <ul class="story-steps">
+                        <li><b><span class="lang-en">Oct</span><span class="lang-kr" style="display:none;">10월</span></b><span class="lang-en">Reached out to Nayun Kim in London; began remote production from Washington, DC</span><span class="lang-kr" style="display:none;">런던의 Nayun Kim에게 협업 제안, 워싱턴 DC에서 원격 제작 시작</span></li>
+                        <li><b><span class="lang-en">Oct – Nov</span><span class="lang-kr" style="display:none;">10–11월</span></b><span class="lang-en">Production, Genie Magazine interview planning, release preparation with Clef Company</span><span class="lang-kr" style="display:none;">제작, 지니매거진 인터뷰 기획, Clef Company와 발매 준비</span></li>
+                        <li><b><span class="lang-en">Dec</span><span class="lang-kr" style="display:none;">12월</span></b><span class="lang-en">Pitched and arranged the interview with The K-Culture Times</span><span class="lang-kr" style="display:none;">The K-Culture Times 인터뷰를 직접 제안해 성사</span></li>
+                        <li><b><span class="lang-en">Dec 21</span><span class="lang-kr" style="display:none;">12월 21일</span></b><span class="lang-en">Single and music video released</span><span class="lang-kr" style="display:none;">음원과 뮤직비디오 발매</span></li>
+                        </ul>
+                    </div>
+                    <div class="story-press">
+                        <a href="https://www.genie.co.kr/magazine/subMain?ctid=1&amp;mgz_seq=16611" target="_blank" rel="noopener"><strong>Genie Magazine ↗</strong><span class="meta"><span class="lang-en">Feature interview (Korean)</span><span class="lang-kr" style="display:none;">기획 인터뷰</span></span></a>
+                        <a href="https://www.thekculturetimes.com/news/articleView.html?idxno=713" target="_blank" rel="noopener"><strong>The K-Culture Times ↗</strong><span class="meta"><span class="lang-en">K-PERSON interview (Korean)</span><span class="lang-kr" style="display:none;">K-PERSON 인터뷰</span></span></a>
+                        <a href="https://youtu.be/H2BQit5Gq70" target="_blank" rel="noopener"><strong>Music Video ↗</strong><span class="meta"><span class="lang-en">Official M/V on Genie Music</span><span class="lang-kr" style="display:none;">Genie Music 공식 뮤직비디오</span></span></a>
+                        <a href="https://linktr.ee/Not_for_Everything" target="_blank" rel="noopener"><strong>Listen ↗</strong><span class="meta"><span class="lang-en">All streaming platforms</span><span class="lang-kr" style="display:none;">전체 음원 플랫폼</span></span></a>
                     </div>
                 </div>
                 <div class="feat-grid">
