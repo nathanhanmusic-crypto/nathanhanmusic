@@ -748,6 +748,33 @@
         .hero-btn:hover { opacity: 0.75; }
         body.light-mode .hero-btn { color: #111111; border-color: #999999; }
         body.light-mode .hero-btn.primary { background: #111111; border-color: #111111; color: #ffffff; }
+
+        .feat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; max-width: 1100px; }
+        .latest { display: grid; grid-template-columns: minmax(0, 340px) 1fr; gap: 28px; align-items: end; max-width: 1100px; margin-bottom: 40px; }
+        .latest .feat-cover, .latest iframe { margin-bottom: 0; }
+        .latest h3 { font-family: 'DM Serif Display', serif; font-size: 30px; margin-bottom: 8px; }
+        .latest-tag { text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 12px; }
+        @media (max-width: 768px) { .latest { grid-template-columns: 1fr; gap: 14px; } }
+        .feat-cover { position: relative; display: block; width: 100%; aspect-ratio: 1/1; padding: 0; border: none; background: #111111; cursor: pointer; margin-bottom: 14px; }
+        .feat-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .feat-play { position: absolute; right: 12px; bottom: 12px; width: 44px; height: 44px; border-radius: 50%; background: #ffffff; color: #000000; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+        .feat iframe { display: block; width: 100%; height: 152px; border: 0; margin-bottom: 14px; }
+        .feat h3 { font-size: 15px; font-weight: 400; margin-bottom: 6px; }
+        .feat .meta { font-size: 12px; color: #888888; line-height: 1.6; }
+        .feat .feat-role { font-size: 11px; letter-spacing: 0.04em; margin-top: 4px; }
+        .credits { max-width: 1100px; border-top: 1px solid #1a1a1a; }
+        .credit { display: grid; grid-template-columns: 2fr 1.5fr 2fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid #1a1a1a; color: #888888; font-size: 13px; text-decoration: none; }
+        .credit:hover { background: #0a0a0a; }
+        .c-title { color: #ffffff; }
+        .c-role { font-size: 11px; }
+        body.light-mode .credits, body.light-mode .credit { border-color: #dddddd; }
+        body.light-mode .credit:hover { background: #eeece8; }
+        body.light-mode .c-title { color: #111111; }
+        @media (max-width: 1024px) { .feat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 768px) {
+            .feat-grid { gap: 24px 12px; }
+            .credit { grid-template-columns: 1fr; gap: 4px; }
+        }
     </style>
     <script>
         function showSection(sectionId) {
@@ -918,6 +945,23 @@
             });
         }
         
+        // 대표곡: 커버를 누르면 Spotify 플레이어로 교체
+        function playTrack(button) {
+            const frame = document.createElement('iframe');
+            frame.src = `https://open.spotify.com/embed/track/${button.dataset.track}?theme=0`;
+            frame.allow = 'autoplay; encrypted-media';
+            frame.title = button.getAttribute('aria-label');
+            button.replaceWith(frame);
+        }
+
+        function filterCredits(button) {
+            const cat = button.dataset.cat;
+            button.parentElement.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === button));
+            document.querySelectorAll('.credit').forEach(row => {
+                row.style.display = cat === 'all' || row.dataset.cat === cat ? '' : 'none';
+            });
+        }
+
         // Services 카테고리 전환 기능
         function showServiceCategory(category) {
             // 모든 서비스 컨텐츠 숨기기
@@ -1060,96 +1104,110 @@
             </section>
 
             <section id="work">
-                <div class="section-title"><span class="lang-en">Selected Works</span><span class="lang-kr" style="display:none;">작업</span></div>
-
-                <div style="margin: 0 0 48px 0; display: flex; gap: 12px; flex-wrap: wrap;">
-                    <button onclick="filterWorks('all')" class="filter-btn active" data-filter="all">All</button>
-                    <button onclick="filterWorks('songwriter')" class="filter-btn" data-filter="songwriter">Songwriter</button>
-                    <button onclick="filterWorks('producer')" class="filter-btn" data-filter="producer">Producer</button>
-                    <button onclick="filterWorks('keyboardist')" class="filter-btn" data-filter="keyboardist">Keyboardist</button>
-                    <button onclick="filterWorks('bassist')" class="filter-btn" data-filter="bassist">Bassist</button>
+                <div class="section-title"><span class="lang-en">Selected Works</span><span class="lang-kr" style="display:none;">대표 작업</span></div>
+                <div class="feat latest">
+                    <button class="feat-cover" data-track="0Y2U1Fjt5IWVKYpccdLugr" onclick="playTrack(this)" aria-label="Play Not for Everything"><img src="images/covers/latest.jpg" alt=""><span class="feat-play">▶</span></button>
+                    <div>
+                        <div class="meta latest-tag"><span class="lang-en">Latest Release</span><span class="lang-kr" style="display:none;">최신작</span></div>
+                        <h3>Not for Everything</h3>
+                        <div class="meta">Nayun Kim</div>
+                        <div class="meta feat-role">Songwriter · Producer · Arranger · Performer · Mixing · Mastering</div>
+                    </div>
                 </div>
-
-                <div class="grid">
-                    <div class="work-item" data-roles="songwriter producer keyboardist bassist drums-programming mixing-engineer mastering-engineer">
-                        <div style="aspect-ratio: 1/1; overflow: hidden; background: #111111; position: relative;">
-                            <img src="images/covers/cardboard.jpg" alt="The Cardboard cover" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block;">
-                        </div>
-                        <div class="info">
-                            <h3>The Cardboard</h3>
-                            <div class="meta">Nathan Han · EP · 2025</div>
-                            <div class="meta" style="margin-top: 6px; font-size: 11px; letter-spacing: 0.06em;">Songwriter · Producer · Keyboardist · Bassist · Mixing · Mastering</div>
-                        </div>
-                        <div style="padding: 0 20px 20px;">
-                            <iframe loading="lazy" style="border-radius:2px" src="https://open.spotify.com/embed/album/6CQxVbthJhBpKobnEyiHMV?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-                        </div>
+                <div class="feat-grid">
+                    <div class="feat">
+                        <button class="feat-cover" data-track="3NGGBA6qyPLBZMozUoY0mj" onclick="playTrack(this)" aria-label="Play Black Hole"><img src="images/covers/feat-1.jpg" alt="" loading="lazy"><span class="feat-play">▶</span></button>
+                        <h3>Black Hole</h3>
+                        <div class="meta">Nathan Han, Hannah Berry · The Cardboard</div>
+                        <div class="meta feat-role">Songwriter · Producer · Keyboardist · Bassist · Mixing · Mastering</div>
                     </div>
-
-                    <div class="work-item" data-roles="producer editor">
-                        <div style="aspect-ratio: 1/1; overflow: hidden; background: #111111; position: relative;">
-                            <img src="images/covers/gift.jpg" alt="GIFT cover" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block;">
-                        </div>
-                        <div class="info">
-                            <h3>GIFT</h3>
-                            <div class="meta">Jud Kim · EP · 2025</div>
-                            <div class="meta" style="margin-top: 6px; font-size: 11px; letter-spacing: 0.06em;">Producer · Editor</div>
-                        </div>
-                        <div style="padding: 0 20px 20px;">
-                            <iframe loading="lazy" style="border-radius:2px" src="https://open.spotify.com/embed/album/3J2fd97SVgPubmVduk2jfv?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-                        </div>
+                    <div class="feat">
+                        <button class="feat-cover" data-track="0pbpZ9BrNUSbvjUQ2CxBEp" onclick="playTrack(this)" aria-label="Play lifelong"><img src="images/covers/feat-2.jpg" alt="" loading="lazy"><span class="feat-play">▶</span></button>
+                        <h3>lifelong</h3>
+                        <div class="meta">Keris</div>
+                        <div class="meta feat-role">Songwriter · Keyboardist · Bassist</div>
                     </div>
-
-                    <div class="work-item" data-roles="producer songwriter keyboardist">
-                        <div style="aspect-ratio: 1/1; overflow: hidden; background: #111111; position: relative;">
-                            <img src="images/covers/pepe.jpg" alt="PEPE" style="width:100%; height:100%; object-fit:cover; display:block;">
-                        </div>
-                        <div class="info">
-                            <h3>Pepe</h3>
-                            <div class="meta">Pepe (with Jud Kim) · 2021–Present</div>
-                            <div class="meta" style="margin-top: 6px; font-size: 11px; letter-spacing: 0.06em;">Co-Founder · Producer · Keyboardist</div>
-                            <div class="meta" style="margin-top: 4px; font-size: 11px; color: #888888; letter-spacing: 0.04em;">Featured on Uniqlo & H&M playlists</div>
-                        </div>
-                        <div style="padding: 0 20px 8px;">
-                            <div style="font-size: 10px; color: #888888; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px;">Zigzag</div>
-                            <iframe loading="lazy" style="border-radius:2px; margin-bottom: 12px;" src="https://open.spotify.com/embed/album/29hTy2fPGGVN0ykllHktp2?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-                            <div style="font-size: 10px; color: #888888; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px;">All About Me</div>
-                            <iframe loading="lazy" style="border-radius:2px; margin-bottom: 20px;" src="https://open.spotify.com/embed/track/7x1AgGEZ8svRoq4AAx2isY?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-                        </div>
+                    <div class="feat">
+                        <button class="feat-cover" data-track="0VbAe2Pf6mDW7kE55ITXgw" onclick="playTrack(this)" aria-label="Play ZIGZAG (Feat. Hyerin)"><img src="images/covers/feat-3.jpg" alt="" loading="lazy"><span class="feat-play">▶</span></button>
+                        <h3>ZIGZAG (Feat. Hyerin)</h3>
+                        <div class="meta">PEPE, Hyerin · Uniqlo &amp; H&amp;M playlists</div>
+                        <div class="meta feat-role">Producer · Keyboardist</div>
                     </div>
-
-                    <div class="work-item" data-roles="keyboardist bassist">
-                        <div style="aspect-ratio: 1/1; overflow: hidden; background: #111111; position: relative;">
-                            <img src="images/covers/adai-song.jpg" alt="Adai Song cover" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block;">
-                        </div>
-                        <div class="info">
-                            <h3>Adai Song</h3>
-                            <div class="meta">Adai Song · Album · 2024</div>
-                            <div class="meta" style="margin-top: 6px; font-size: 11px; letter-spacing: 0.06em;">Keyboardist · Bassist (1st track)</div>
-                        </div>
-                        <div style="padding: 0 20px 20px;">
-                            <iframe loading="lazy" style="border-radius:2px" src="https://open.spotify.com/embed/album/7cGeoHNAuQjOGDY3eBnbgW?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-                        </div>
+                    <div class="feat">
+                        <button class="feat-cover" data-track="5z7B5y1IbiUXnPf3d7uVVf" onclick="playTrack(this)" aria-label="Play 新天涯歌女"><img src="images/covers/feat-4.jpg" alt="" loading="lazy"><span class="feat-play">▶</span></button>
+                        <h3>新天涯歌女</h3>
+                        <div class="meta">Adai Song, Yili Cow · 玫瑰時代</div>
+                        <div class="meta feat-role">Keyboardist · Bassist</div>
                     </div>
-
-                    <div class="work-item" data-roles="songwriter keyboardist bassist">
-                        <div style="aspect-ratio: 1/1; overflow: hidden; background: #111111; position: relative;">
-                            <img src="images/covers/lifelong.jpg" alt="lifelong cover" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block;">
-                        </div>
-                        <div class="info">
-                            <h3>lifelong</h3>
-                            <div class="meta">Keris Choi · 2024</div>
-                            <div class="meta" style="margin-top: 6px; font-size: 11px; letter-spacing: 0.06em;">Songwriter · Keyboardist · Bassist</div>
-                        </div>
-                        <div style="padding: 0 20px 20px;">
-                            <iframe loading="lazy" style="border-radius:2px" src="https://open.spotify.com/embed/track/0pbpZ9BrNUSbvjUQ2CxBEp?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-                        </div>
+                    <div class="feat">
+                        <button class="feat-cover" data-track="49PpnoObVKMQ94vZFEHy1u" onclick="playTrack(this)" aria-label="Play Growing Up"><img src="images/covers/feat-5.jpg" alt="" loading="lazy"><span class="feat-play">▶</span></button>
+                        <h3>Growing Up</h3>
+                        <div class="meta">Jud Kim · GIFT</div>
+                        <div class="meta feat-role">Producer · Editor</div>
+                    </div>
+                    <div class="feat">
+                        <button class="feat-cover" data-track="4oXoja1YtDdyvRVx0afWC1" onclick="playTrack(this)" aria-label="Play 크신 사랑 외치세 Shout Out the Great Love"><img src="images/covers/feat-6.jpg" alt="" loading="lazy"><span class="feat-play">▶</span></button>
+                        <h3>크신 사랑 외치세 Shout Out the Great Love</h3>
+                        <div class="meta">Project Square</div>
                     </div>
                 </div>
 
-                <div style="margin-top: 80px; max-width: 800px;">
-                    <div class="section-title"><span class="lang-en">All Works</span><span class="lang-kr" style="display:none;">전체 작업</span></div>
-                    <iframe loading="lazy" style="border-radius:2px" src="https://open.spotify.com/embed/playlist/16E8Jz3mdN03rhoy503aOj?utm_source=generator&theme=0" width="100%" height="800" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                <div class="section-title" style="margin: 80px 0 24px;"><span class="lang-en">All Credits</span><span class="lang-kr" style="display:none;">전체 크레딧</span> · 46</div>
+                <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:24px;">
+                    <button class="filter-btn active" data-cat="all" onclick="filterCredits(this)">All</button>
+                    <button class="filter-btn" data-cat="pop" onclick="filterCredits(this)">Pop &amp; Others</button>
+                    <button class="filter-btn" data-cat="ccm" onclick="filterCredits(this)">CCM</button>
+                    <button class="filter-btn" data-cat="zh" onclick="filterCredits(this)">中文</button>
                 </div>
+                <div class="credits">
+                    <a class="credit" data-cat="zh" href="https://open.spotify.com/track/5z7B5y1IbiUXnPf3d7uVVf" target="_blank" rel="noopener"><span class="c-title">新天涯歌女</span><span class="c-artist">Adai Song, Yili Cow</span><span class="c-role">Keyboardist · Bassist</span></a>
+                    <a class="credit" data-cat="pop" href="https://open.spotify.com/track/0pbpZ9BrNUSbvjUQ2CxBEp" target="_blank" rel="noopener"><span class="c-title">lifelong</span><span class="c-artist">Keris</span><span class="c-role">Songwriter · Keyboardist · Bassist</span></a>
+                    <a class="credit" data-cat="pop" href="https://open.spotify.com/track/49PpnoObVKMQ94vZFEHy1u" target="_blank" rel="noopener"><span class="c-title">Growing Up</span><span class="c-artist">Jud Kim</span><span class="c-role">Producer · Editor</span></a>
+                    <a class="credit" data-cat="pop" href="https://open.spotify.com/track/128iJJzupW2maEABH4fxJ7" target="_blank" rel="noopener"><span class="c-title">A Precious Day</span><span class="c-artist">Jud Kim</span><span class="c-role">Producer · Editor</span></a>
+                    <a class="credit" data-cat="pop" href="https://open.spotify.com/track/3h6cIlY1YgyWgDwGRgMUzb" target="_blank" rel="noopener"><span class="c-title">Light House</span><span class="c-artist">Jud Kim</span><span class="c-role">Producer · Editor</span></a>
+                    <a class="credit" data-cat="pop" href="https://open.spotify.com/track/3jP2UvUfLJDiqOWYKVkUQp" target="_blank" rel="noopener"><span class="c-title">The Good Life</span><span class="c-artist">Jud Kim</span><span class="c-role">Producer · Editor</span></a>
+                    <a class="credit" data-cat="ccm" href="https://open.spotify.com/track/2FqdruPklUUBYcOfZyZjuV" target="_blank" rel="noopener"><span class="c-title">I Know Not Why God&#x27;s Wondrous Grace</span><span class="c-artist">Jud Kim</span><span class="c-role">Producer · Editor</span></a>
+                    <a class="credit" data-cat="pop" href="https://open.spotify.com/track/1EKVBI01IoXoWzHwBnV4dc" target="_blank" rel="noopener"><span class="c-title">make a little xmas</span><span class="c-artist">palemoon.wav, Hemans Erilia</span><span class="c-role">—</span></a>
+                    <a class="credit" data-cat="pop" href="https://open.spotify.com/track/3fqv8ryOwNs73tf5rkE6wQ" target="_blank" rel="noopener"><span class="c-title">You Make My Day</span><span class="c-artist">Passion 蔡佩洵</span><span class="c-role">—</span></a>
+                    <a class="credit" data-cat="pop" href="https://open.spotify.com/track/0N8yRxZAsprm3zdbcG7jzb" target="_blank" rel="noopener"><span class="c-title">No Turkey Is My Policy</span><span class="c-artist">Passion 蔡佩洵</span><span class="c-role">—</span></a>
+                    <a class="credit" data-cat="pop" href="https://open.spotify.com/track/3NGGBA6qyPLBZMozUoY0mj" target="_blank" rel="noopener"><span class="c-title">Black Hole</span><span class="c-artist">Nathan Han, Hannah Berry</span><span class="c-role">Songwriter · Producer · Keyboardist · Bassist · Mixing · Mastering</span></a>
+                    <a class="credit" data-cat="pop" href="https://open.spotify.com/track/3mfJqmcXdoSlyNRmooZn6Y" target="_blank" rel="noopener"><span class="c-title">I&#x27;ll Be Love</span><span class="c-artist">Nathan Han, Hannah Berry</span><span class="c-role">Songwriter · Producer · Keyboardist · Bassist · Mixing · Mastering</span></a>
+                    <a class="credit" data-cat="pop" href="https://open.spotify.com/track/24lj6dKGZxaa7fSe8Jsz3Z" target="_blank" rel="noopener"><span class="c-title">Hit Like That</span><span class="c-artist">Nathan Han, Hannah Berry</span><span class="c-role">Songwriter · Producer · Keyboardist · Bassist · Mixing · Mastering</span></a>
+                    <a class="credit" data-cat="pop" href="https://open.spotify.com/track/3voPSovTCuqnBF2RYG2Gaj" target="_blank" rel="noopener"><span class="c-title">Stay With Me</span><span class="c-artist">Nathan Han, Hannah Berry</span><span class="c-role">Songwriter · Producer · Keyboardist · Bassist · Mixing · Mastering</span></a>
+                    <a class="credit" data-cat="pop" href="https://open.spotify.com/track/434zRrszdD2qElavfO2YJq" target="_blank" rel="noopener"><span class="c-title">Uncertain of What It Means</span><span class="c-artist">Nathan Han, Hannah Berry</span><span class="c-role">Songwriter · Producer · Keyboardist · Bassist · Mixing · Mastering</span></a>
+                    <a class="credit" data-cat="ccm" href="https://open.spotify.com/track/3z0oR0QavX07IdDE8zsSeX" target="_blank" rel="noopener"><span class="c-title">Jesus, Who Rewrote Me (feat. mim)</span><span class="c-artist">Project Square, mim</span><span class="c-role">—</span></a>
+                    <a class="credit" data-cat="ccm" href="https://open.spotify.com/track/07tHzAtqzPBQtJbPucK6T8" target="_blank" rel="noopener"><span class="c-title">Jesus, Who Rewrote Me (feat. Jaehyun Lee)</span><span class="c-artist">Project Square, Jaehyun Lee</span><span class="c-role">—</span></a>
+                    <a class="credit" data-cat="ccm" href="https://open.spotify.com/track/1oIyuo6Sq2WpmIWp9pSx22" target="_blank" rel="noopener"><span class="c-title">Jesus, Who Rewrote Me - Inst.</span><span class="c-artist">Project Square</span><span class="c-role">—</span></a>
+                    <a class="credit" data-cat="pop" href="https://open.spotify.com/track/7x1AgGEZ8svRoq4AAx2isY" target="_blank" rel="noopener"><span class="c-title">All About Me (Feat. Boyello)</span><span class="c-artist">PEPE, Boyello</span><span class="c-role">Producer · Keyboardist</span></a>
+                    <a class="credit" data-cat="pop" href="https://open.spotify.com/track/0VbAe2Pf6mDW7kE55ITXgw" target="_blank" rel="noopener"><span class="c-title">ZIGZAG (Feat. Hyerin)</span><span class="c-artist">PEPE, Hyerin</span><span class="c-role">Producer · Keyboardist</span></a>
+                    <a class="credit" data-cat="pop" href="https://open.spotify.com/track/2LmyKtXu6PZQWYZzzK9eJB" target="_blank" rel="noopener"><span class="c-title">Let Me Sing You A Waltz</span><span class="c-artist">Cosette</span><span class="c-role">—</span></a>
+                    <a class="credit" data-cat="ccm" href="https://open.spotify.com/track/4bTMdDjjk6srVRuGmIxKlX" target="_blank" rel="noopener"><span class="c-title">거두리로다 Bring with Joy</span><span class="c-artist">Project Square</span><span class="c-role">—</span></a>
+                    <a class="credit" data-cat="ccm" href="https://open.spotify.com/track/4oXoja1YtDdyvRVx0afWC1" target="_blank" rel="noopener"><span class="c-title">크신 사랑 외치세 Shout Out the Great Love</span><span class="c-artist">Project Square</span><span class="c-role">—</span></a>
+                    <a class="credit" data-cat="ccm" href="https://open.spotify.com/track/56uloLTdnR7wde52Mf4XvW" target="_blank" rel="noopener"><span class="c-title">오 신실하신 주 Great Is Thy Faithfulness</span><span class="c-artist">Project Square</span><span class="c-role">—</span></a>
+                    <a class="credit" data-cat="ccm" href="https://open.spotify.com/track/0itLPTCGwZxlXgq5d5r496" target="_blank" rel="noopener"><span class="c-title">주와 동행하며 With Heavenly Father</span><span class="c-artist">Project Square</span><span class="c-role">—</span></a>
+                    <a class="credit" data-cat="ccm" href="https://open.spotify.com/track/0lPSBj9f420025EXD3kbQJ" target="_blank" rel="noopener"><span class="c-title">소망 Hope</span><span class="c-artist">Project Square</span><span class="c-role">—</span></a>
+                    <a class="credit" data-cat="ccm" href="https://open.spotify.com/track/2Pe0xGA4gSww8Hy78Ak9cQ" target="_blank" rel="noopener"><span class="c-title">이미 Already</span><span class="c-artist">Project Square</span><span class="c-role">—</span></a>
+                    <a class="credit" data-cat="ccm" href="https://open.spotify.com/track/1iDK4qk0nzzOBkDTWquh04" target="_blank" rel="noopener"><span class="c-title">주님 나와 함께 하시네 He Is with Me</span><span class="c-artist">Project Square</span><span class="c-role">—</span></a>
+                    <a class="credit" data-cat="ccm" href="https://open.spotify.com/track/5MU7tu1lgPovZcW3KlsWKb" target="_blank" rel="noopener"><span class="c-title">나를 향한 주의 생각이 His Thoughts</span><span class="c-artist">Project Square</span><span class="c-role">—</span></a>
+                    <a class="credit" data-cat="pop" href="https://open.spotify.com/track/39LvqCF437U2x9NPShcCk9" target="_blank" rel="noopener"><span class="c-title">BE MY DREAM</span><span class="c-artist">Nat_Han, 김기태</span><span class="c-role">—</span></a>
+                    <a class="credit" data-cat="pop" href="https://open.spotify.com/track/6ssrurLMrZ32MBxMkRHmt8" target="_blank" rel="noopener"><span class="c-title">process01 - offspring</span><span class="c-artist">Nat_Han, Arthur</span><span class="c-role">—</span></a>
+                    <a class="credit" data-cat="pop" href="https://open.spotify.com/track/4887QbVQbnfYaoUMfINlc1" target="_blank" rel="noopener"><span class="c-title">process02 - writing</span><span class="c-artist">Nat_Han</span><span class="c-role">—</span></a>
+                    <a class="credit" data-cat="pop" href="https://open.spotify.com/track/7fgHSm3W7k3UA8tyl8a0OF" target="_blank" rel="noopener"><span class="c-title">Because of you</span><span class="c-artist">Min-Sung Gwon</span><span class="c-role">—</span></a>
+                    <a class="credit" data-cat="pop" href="https://open.spotify.com/track/2xY1Big3ZNXQY1Co0on1ks" target="_blank" rel="noopener"><span class="c-title">그런 노래</span><span class="c-artist">Min-Sung Gwon</span><span class="c-role">—</span></a>
+                    <a class="credit" data-cat="pop" href="https://open.spotify.com/track/5uOFPOQfE52BqXrLFR6JYG" target="_blank" rel="noopener"><span class="c-title">same as me</span><span class="c-artist">Gwon Min-Sung</span><span class="c-role">—</span></a>
+                    <a class="credit" data-cat="pop" href="https://open.spotify.com/track/4UqsvlilhjFCwmsNFslsGn" target="_blank" rel="noopener"><span class="c-title">No More Hope</span><span class="c-artist">한현규, 권민성</span><span class="c-role">—</span></a>
+                    <a class="credit" data-cat="zh" href="https://open.spotify.com/track/4IMplhnEMXwx42PKKdDxJG" target="_blank" rel="noopener"><span class="c-title">慢热恋人</span><span class="c-artist">Koumi</span><span class="c-role">—</span></a>
+                    <a class="credit" data-cat="pop" href="https://open.spotify.com/track/5dW0rL0Y5zY117Mha4sC3f" target="_blank" rel="noopener"><span class="c-title">Embrace The Change</span><span class="c-artist">Tune_ing</span><span class="c-role">—</span></a>
+                    <a class="credit" data-cat="pop" href="https://open.spotify.com/track/4XQ4Ps3kNhANaVTxi994xS" target="_blank" rel="noopener"><span class="c-title">I&#x27;m not going to do anything</span><span class="c-artist">Yesterday&#x27;s Temperature Project, Minwoo Maeng</span><span class="c-role">—</span></a>
+                    <a class="credit" data-cat="pop" href="https://open.spotify.com/track/45oTVsDU9K7r2QkUhXu8MZ" target="_blank" rel="noopener"><span class="c-title">I&#x27;ll tell you</span><span class="c-artist">Yesterday&#x27;s Temperature Project, Minwoo Maeng</span><span class="c-role">—</span></a>
+                    <a class="credit" data-cat="pop" href="https://open.spotify.com/track/2zurJQ3erz7mdRasFXFEBh" target="_blank" rel="noopener"><span class="c-title">Forever as a child</span><span class="c-artist">Moon shines on it’s own</span><span class="c-role">—</span></a>
+                    <a class="credit" data-cat="pop" href="https://open.spotify.com/track/7sHknmeBg0ytRmobSTFotc" target="_blank" rel="noopener"><span class="c-title">Embrace The Change</span><span class="c-artist">Tune_ing</span><span class="c-role">—</span></a>
+                    <a class="credit" data-cat="pop" href="https://open.spotify.com/track/2UkNBiRBiI8Fj56hkwGKiQ" target="_blank" rel="noopener"><span class="c-title">Take It to the Grave</span><span class="c-artist">Hemans Erilia</span><span class="c-role">—</span></a>
+                    <a class="credit" data-cat="pop" href="https://open.spotify.com/track/1TeDx4zCQ5fLTeJVP1PcrZ" target="_blank" rel="noopener"><span class="c-title">FIRST STEP</span><span class="c-artist">KIM MIN JUNG</span><span class="c-role">—</span></a>
+                    <a class="credit" data-cat="pop" href="https://open.spotify.com/track/4DlzwanzR1TURsBs3h7ojn" target="_blank" rel="noopener"><span class="c-title">Motion Sickness</span><span class="c-artist">NAMU</span><span class="c-role">—</span></a>
+                    <a class="credit" data-cat="pop" href="https://open.spotify.com/track/0Y2U1Fjt5IWVKYpccdLugr" target="_blank" rel="noopener"><span class="c-title">Not for Everything</span><span class="c-artist">Nayun Kim</span><span class="c-role">Songwriter · Producer · Arranger · Performer · Mixing · Mastering</span></a>
+                </div>
+                <p style="margin-top:32px;"><a href="https://open.spotify.com/playlist/16E8Jz3mdN03rhoy503aOj" target="_blank" rel="noopener" class="hero-btn" style="display:inline-block; text-decoration:none;"><span class="lang-en">Full playlist on Spotify</span><span class="lang-kr" style="display:none;">Spotify 전체 플레이리스트</span></a></p>
             </section>
 
             <section id="performances" style="margin-top: 0;">
