@@ -753,6 +753,9 @@
         .story { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px; max-width: 1100px; margin-bottom: 48px; }
         .story-video { aspect-ratio: 16 / 9; }
         .story-video iframe { width: 100%; height: 100%; border: 0; }
+        .feat-grid + .story { margin-top: 56px; margin-bottom: 0; }
+        .story-title { font-family: 'DM Serif Display', serif; font-size: 26px; margin-bottom: 8px; }
+        .story .story-steps { margin: 16px 0; }
         .story-steps { list-style: none; padding: 0; font-size: 14px; line-height: 1.6; }
         .story-steps li { margin-bottom: 12px; }
         .story-steps b { display: block; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.6; }
@@ -1181,6 +1184,20 @@
                     </div>
                 </div>
 
+                <div class="story">
+                    <div class="story-video"><iframe src="https://www.youtube-nocookie.com/embed/5Buy44ce74A" title="SQUARE EP18. 벧엘로 올라가자" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+                    <div>
+                        <div class="meta latest-tag"><span class="lang-en">New Worship Video · Audio not yet released</span><span class="lang-kr" style="display:none;">새 찬양 영상 · 음원 발매 전</span></div>
+                        <h3 class="story-title"><span class="lang-en">Arise and Go Up to Bethel</span><span class="lang-kr" style="display:none;">벧엘로 올라가자</span></h3>
+                        <div class="meta"><span class="lang-en">Somang Church · Project SQUARE EP18 · Genesis 35:3</span><span class="lang-kr" style="display:none;">소망교회 · Project SQUARE EP18 · 창세기 35:3</span></div>
+                        <ul class="story-steps">
+                            <li><b><span class="lang-en">Writing &amp; Production</span><span class="lang-kr" style="display:none;">작곡·제작</span></b><span class="lang-en">Composer, co-lyricist, music producer</span><span class="lang-kr" style="display:none;">작곡, 공동 작사, 음악 프로듀서</span></li>
+                            <li><b><span class="lang-en">Arrangement &amp; Performance</span><span class="lang-kr" style="display:none;">편곡·연주</span></b><span class="lang-en">Strings, brass and woodwind arrangement; keys, strings, brass, woodwinds; MIDI programming</span><span class="lang-kr" style="display:none;">스트링·브라스·우드윈드 편곡, 건반·스트링·브라스·우드윈드 연주, MIDI 프로그래밍</span></li>
+                            <li><b><span class="lang-en">Engineering</span><span class="lang-kr" style="display:none;">엔지니어링</span></b><span class="lang-en">Recording (with others), track editing, mixing, mastering</span><span class="lang-kr" style="display:none;">녹음(공동), 트랙 편집, 믹싱, 마스터링</span></li>
+                        </ul>
+                        <div class="meta"><span class="lang-en">Lead vocal 정승수, with the choir of Somang Church</span><span class="lang-kr" style="display:none;">리드 보컬 정승수, 소망교회 여전도회 찬양대</span></div>
+                    </div>
+                </div>
                 <div class="section-title" style="margin: 80px 0 24px;"><span class="lang-en">All Credits</span><span class="lang-kr" style="display:none;">전체 크레딧</span> · 46</div>
                 <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:24px;">
                     <button class="filter-btn active" data-cat="all" onclick="filterCredits(this)">All</button>
