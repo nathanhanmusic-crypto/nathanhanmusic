@@ -58,7 +58,7 @@
             --border2: #d8d5d0;
             --text: #111111;
             --text-muted: #666666;
-            --text-dim: #999999;
+            --text-dim: #666666;
             --text-body: #555555;
         }
 
@@ -111,7 +111,7 @@
         }
 
         aside nav a {
-            color: #555555;
+            color: #888888;
             text-decoration: none;
             font-size: 13px;
             font-weight: 400;
@@ -207,13 +207,13 @@
 
         .work-item .meta {
             font-size: 12px;
-            color: #555555;
+            color: #888888;
             letter-spacing: 0.03em;
         }
 
         .section-title {
             font-size: 11px;
-            color: #444444;
+            color: #888888;
             margin-bottom: 48px;
             text-transform: uppercase;
             letter-spacing: 0.2em;
@@ -274,7 +274,7 @@
 
         .album-info .artist {
             font-size: 13px;
-            color: #555555;
+            color: #888888;
             margin-bottom: 12px;
             letter-spacing: 0.04em;
         }
@@ -293,7 +293,7 @@
 
         .album-info .year {
             font-size: 13px;
-            color: #444444;
+            color: #888888;
             letter-spacing: 0.04em;
         }
 
@@ -436,7 +436,7 @@
         .filter-btn {
             background: transparent;
             border: 1px solid #1a1a1a;
-            color: #444444;
+            color: #888888;
             padding: 7px 16px;
             border-radius: 2px;
             cursor: pointer;
@@ -462,7 +462,7 @@
         .service-category-btn {
             background: transparent;
             border: 1px solid #1a1a1a;
-            color: #444444;
+            color: #888888;
             padding: 7px 16px;
             border-radius: 2px;
             cursor: pointer;
@@ -509,7 +509,7 @@
         }
 
         body.light-mode aside nav a {
-            color: #999999;
+            color: #666666;
         }
 
         body.light-mode aside nav a:hover {
@@ -517,7 +517,7 @@
         }
 
         body.light-mode .section-title {
-            color: #aaaaaa;
+            color: #666666;
         }
 
         body.light-mode h2,
@@ -535,7 +535,7 @@
         }
 
         body.light-mode .work-item .meta {
-            color: #777777 !important;
+            color: #666666 !important;
         }
 
         body.light-mode .bio-section p {
@@ -595,16 +595,6 @@
         body.light-mode [style*="border-bottom: 1px solid #111111"],
         body.light-mode [style*="border: 1px solid #1a1a1a"] {
             border-color: #ddd !important;
-        }
-
-        body.light-mode [style*="color: #444444"],
-        body.light-mode [style*="color:#444444"] {
-            color: #888888 !important;
-        }
-
-        body.light-mode [style*="color: #333333"],
-        body.light-mode [style*="color:#333333"] {
-            color: #666666 !important;
         }
 
         body.light-mode ::-webkit-scrollbar-track {
@@ -730,6 +720,25 @@
                 height: calc(100vh - 48px);
             }
         }
+        body.light-mode .filter-btn,
+        body.light-mode .service-category-btn { color: #555555; border-color: #d8d5d0; }
+        body.light-mode .filter-btn:hover,
+        body.light-mode .service-category-btn:hover { color: #111111; border-color: #999999; }
+        body.light-mode .filter-btn.active,
+        body.light-mode .service-category-btn.active { background: #111111; color: #ffffff; border-color: #111111; }
+
+        body.light-mode #mobile-menu { background: rgba(248, 247, 244, 0.98); border-bottom-color: var(--border); }
+        body.light-mode #mobile-menu a { color: #333333; }
+
+        /* 모바일: 사이드바 대신 상단 Menu 사용 */
+        @media (max-width: 768px) {
+            aside { display: none; }
+            main { min-width: 0; }
+            .hero { grid-template-columns: 1fr !important; margin: -28px -28px 48px !important; min-height: 0 !important; }
+            .hero > div:first-child { order: 2; padding: 36px 28px 0 !important; }
+            .hero > div:last-child { height: 60vh; }
+            #gallery-grid { columns: 2 !important; }
+        }
     </style>
     <script>
         function showSection(sectionId) {
@@ -746,13 +755,24 @@
             }
             
             const links = document.querySelectorAll('aside nav a');
-            links.forEach(link => link.style.color = '#555555');
+            links.forEach(link => link.style.color = '#888888');
             
             const activeLink = document.querySelector(`aside nav a[href="#${sectionId}"]`);
             if (activeLink) activeLink.style.color = '#ffffff';
             
+            if (targetSection && location.hash !== '#' + sectionId && (location.hash || sectionId !== 'home')) {
+                history.pushState(null, '', '#' + sectionId);
+            }
+
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
+
+        // 주소의 #섹션을 열기 (없으면 Home)
+        function showFromHash() {
+            const section = document.getElementById(location.hash.slice(1));
+            showSection(section && section.matches('main > section') ? section.id : 'home');
+        }
+        window.addEventListener('popstate', showFromHash);
         
         // Go to top 버튼 표시/숨기기
         function toggleGoToTop() {
@@ -790,9 +810,9 @@
                 en: ['Home', 'Work', 'Performances', 'Services', 'Gallery', 'CV', 'Contact'],
                 kr: ['홈', '작업', '공연 영상', '서비스', '갤러리', 'CV', '연락처']
             };
-            const navLinks = document.querySelectorAll('aside nav a');
+            const navLinks = document.querySelectorAll('aside nav a, #mobile-menu a');
             navLinks.forEach((link, i) => {
-                if (navLabels[currentLang][i]) link.textContent = navLabels[currentLang][i];
+                link.textContent = navLabels[currentLang][i % navLabels[currentLang].length];
             });
         }
 
@@ -908,10 +928,8 @@
             document.querySelector(`[data-category="${category}"]`).classList.add('active');
         }
         
-        // 페이지 로드시 Home 섹션만 표시
-        window.addEventListener('DOMContentLoaded', () => {
-            showSection('home');
-        });
+        // 페이지 로드시 주소에 맞는 섹션 표시
+        window.addEventListener('DOMContentLoaded', showFromHash);
         
         // 스크롤 이벤트 리스너
         window.addEventListener('scroll', toggleGoToTop);
@@ -955,7 +973,7 @@
             </nav>
 
             <div style="margin-top: 40px; padding: 0;">
-                <a href="mailto:nathanhanmusic@gmail.com" style="display: block; font-size: 11px; color: #333333; text-decoration: none; letter-spacing: 0.06em; margin-bottom: 24px; transition: color 0.2s;" onmouseover="this.style.color='#888888'" onmouseout="this.style.color='#333333'">nathanhanmusic@gmail.com</a>
+                <a href="mailto:nathanhanmusic@gmail.com" style="display: block; font-size: 11px; color: #888888; text-decoration: none; letter-spacing: 0.06em; margin-bottom: 24px; transition: color 0.2s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#888888'">nathanhanmusic@gmail.com</a>
                 <div style="display: flex; gap: 16px; justify-content: flex-start;">
                     <a href="https://www.linkedin.com/in/nathan-han-391ba8231/" target="_blank" style="color: #888888; text-decoration: none; font-size: 20px; transition: color 0.2s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#888888'">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
@@ -979,12 +997,12 @@
         <main>
             <section id="home" class="bio-section">
 
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0; align-items: stretch; margin: -56px -56px 96px -56px; min-height: calc(100vh - 48px);">
+                <div class="hero" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0; align-items: stretch; margin: -56px -56px 96px -56px; min-height: calc(100vh - 48px);">
                     <div style="padding: 64px 56px; display: flex; flex-direction: column; justify-content: flex-end;">
                         <div class="section-title" style="margin-bottom: 32px;">About</div>
                         <h2 style="font-family: 'DM Serif Display', serif; font-size: 40px; font-weight: 400; line-height: 1.2; margin-bottom: 48px; letter-spacing: -0.01em;">Music Producer<br>Songwriter<br>Keyboardist & Bassist<br>Educator</h2>
-                        <p style="font-size: 11px; color: #444444; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 12px;">NYC · DC · Seoul</p>
-                        <p style="font-size: 11px; color: #333333; letter-spacing: 0.1em; text-transform: uppercase;">40+ K-pop Albums · Berklee MA · 2× Grammy Collab</p>
+                        <p style="font-size: 11px; color: #888888; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 12px;">NYC · DC · Seoul</p>
+                        <p style="font-size: 11px; color: #888888; letter-spacing: 0.1em; text-transform: uppercase;">40+ K-pop Albums · Berklee MA · 2× Grammy Collab</p>
                     </div>
                     <div style="overflow: hidden; position: relative;">
                         <img src="images/profile.jpg" alt="Nathan Han" style="width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; filter: grayscale(10%);">
@@ -1012,18 +1030,18 @@
                 </div>
 
                 <div style="max-width: 680px; padding-top: 48px; border-top: 1px solid #111111; margin-bottom: 72px;">
-                    <p style="font-size: 11px; color: #444444; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 24px;">Contact</p>
+                    <p style="font-size: 11px; color: #888888; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 24px;">Contact</p>
                     <p style="font-size: 14px; color: #888888; margin-bottom: 8px;"><a href="mailto:nathanhanmusic@gmail.com" style="color: #cccccc; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#cccccc'">nathanhanmusic@gmail.com</a></p>
                     <p style="font-size: 14px; color: #888888; margin-bottom: 8px;"><a href="tel:+12404401122" style="color: #cccccc; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#cccccc'">+1 240 440 1122</a></p>
                     <p style="font-size: 14px; color: #888888;"><a href="https://instagram.com/nathan_artkive" target="_blank" style="color: #cccccc; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#cccccc'">@nathan_artkive</a></p>
                 </div>
 
                 <div style="max-width: 680px;">
-                    <iframe style="border-radius:2px" src="https://open.spotify.com/embed/album/6CQxVbthJhBpKobnEyiHMV?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                    <iframe loading="lazy" style="border-radius:2px" src="https://open.spotify.com/embed/album/6CQxVbthJhBpKobnEyiHMV?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
                 </div>
 
                 <div style="margin-top: 80px; padding-top: 32px; border-top: 1px solid #111111;">
-                    <p style="font-size: 11px; color: #333333; letter-spacing: 0.1em;">©2026 Nathan Han.</p>
+                    <p style="font-size: 11px; color: #888888; letter-spacing: 0.1em;">©2026 Nathan Han.</p>
                 </div>
             </section>
 
@@ -1041,7 +1059,7 @@
                 <div class="grid">
                     <div class="work-item" data-roles="songwriter producer keyboardist bassist drums-programming mixing-engineer mastering-engineer">
                         <div style="aspect-ratio: 1/1; overflow: hidden; background: #111111; position: relative;">
-                            <iframe src="https://open.spotify.com/embed/album/6CQxVbthJhBpKobnEyiHMV?utm_source=generator&theme=0" width="100%" height="100%" style="border:none; position:absolute; top:0; left:0; pointer-events:none;" loading="lazy"></iframe>
+                            <iframe loading="lazy" src="https://open.spotify.com/embed/album/6CQxVbthJhBpKobnEyiHMV?utm_source=generator&theme=0" width="100%" height="100%" style="border:none; position:absolute; top:0; left:0; pointer-events:none;" loading="lazy"></iframe>
                         </div>
                         <div class="info">
                             <h3>The Cardboard</h3>
@@ -1049,13 +1067,13 @@
                             <div class="meta" style="margin-top: 6px; font-size: 11px; letter-spacing: 0.06em;">Songwriter · Producer · Keyboardist · Bassist · Mixing · Mastering</div>
                         </div>
                         <div style="padding: 0 20px 20px;">
-                            <iframe style="border-radius:2px" src="https://open.spotify.com/embed/album/6CQxVbthJhBpKobnEyiHMV?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                            <iframe loading="lazy" style="border-radius:2px" src="https://open.spotify.com/embed/album/6CQxVbthJhBpKobnEyiHMV?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
                         </div>
                     </div>
 
                     <div class="work-item" data-roles="producer editor">
                         <div style="aspect-ratio: 1/1; overflow: hidden; background: #111111; position: relative;">
-                            <iframe src="https://open.spotify.com/embed/album/3J2fd97SVgPubmVduk2jfv?utm_source=generator&theme=0" width="100%" height="100%" style="border:none; position:absolute; top:0; left:0; pointer-events:none;" loading="lazy"></iframe>
+                            <iframe loading="lazy" src="https://open.spotify.com/embed/album/3J2fd97SVgPubmVduk2jfv?utm_source=generator&theme=0" width="100%" height="100%" style="border:none; position:absolute; top:0; left:0; pointer-events:none;" loading="lazy"></iframe>
                         </div>
                         <div class="info">
                             <h3>GIFT</h3>
@@ -1063,7 +1081,7 @@
                             <div class="meta" style="margin-top: 6px; font-size: 11px; letter-spacing: 0.06em;">Producer · Editor</div>
                         </div>
                         <div style="padding: 0 20px 20px;">
-                            <iframe style="border-radius:2px" src="https://open.spotify.com/embed/album/3J2fd97SVgPubmVduk2jfv?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                            <iframe loading="lazy" style="border-radius:2px" src="https://open.spotify.com/embed/album/3J2fd97SVgPubmVduk2jfv?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
                         </div>
                     </div>
 
@@ -1075,19 +1093,19 @@
                             <h3>Pepe</h3>
                             <div class="meta">Pepe (with Jud Kim) · 2021–Present</div>
                             <div class="meta" style="margin-top: 6px; font-size: 11px; letter-spacing: 0.06em;">Co-Founder · Producer · Keyboardist</div>
-                            <div class="meta" style="margin-top: 4px; font-size: 11px; color: #333333; letter-spacing: 0.04em;">Featured on Uniqlo & H&M playlists</div>
+                            <div class="meta" style="margin-top: 4px; font-size: 11px; color: #888888; letter-spacing: 0.04em;">Featured on Uniqlo & H&M playlists</div>
                         </div>
                         <div style="padding: 0 20px 8px;">
-                            <div style="font-size: 10px; color: #444444; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px;">Zigzag</div>
-                            <iframe style="border-radius:2px; margin-bottom: 12px;" src="https://open.spotify.com/embed/album/29hTy2fPGGVN0ykllHktp2?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-                            <div style="font-size: 10px; color: #444444; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px;">All About Me</div>
-                            <iframe style="border-radius:2px; margin-bottom: 20px;" src="https://open.spotify.com/embed/track/7x1AgGEZ8svRoq4AAx2isY?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                            <div style="font-size: 10px; color: #888888; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px;">Zigzag</div>
+                            <iframe loading="lazy" style="border-radius:2px; margin-bottom: 12px;" src="https://open.spotify.com/embed/album/29hTy2fPGGVN0ykllHktp2?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                            <div style="font-size: 10px; color: #888888; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px;">All About Me</div>
+                            <iframe loading="lazy" style="border-radius:2px; margin-bottom: 20px;" src="https://open.spotify.com/embed/track/7x1AgGEZ8svRoq4AAx2isY?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
                         </div>
                     </div>
 
                     <div class="work-item" data-roles="keyboardist bassist">
                         <div style="aspect-ratio: 1/1; overflow: hidden; background: #111111; position: relative;">
-                            <iframe src="https://open.spotify.com/embed/album/7cGeoHNAuQjOGDY3eBnbgW?utm_source=generator&theme=0" width="100%" height="100%" style="border:none; position:absolute; top:0; left:0; pointer-events:none;" loading="lazy"></iframe>
+                            <iframe loading="lazy" src="https://open.spotify.com/embed/album/7cGeoHNAuQjOGDY3eBnbgW?utm_source=generator&theme=0" width="100%" height="100%" style="border:none; position:absolute; top:0; left:0; pointer-events:none;" loading="lazy"></iframe>
                         </div>
                         <div class="info">
                             <h3>Adai Song</h3>
@@ -1095,13 +1113,13 @@
                             <div class="meta" style="margin-top: 6px; font-size: 11px; letter-spacing: 0.06em;">Keyboardist · Bassist (1st track)</div>
                         </div>
                         <div style="padding: 0 20px 20px;">
-                            <iframe style="border-radius:2px" src="https://open.spotify.com/embed/album/7cGeoHNAuQjOGDY3eBnbgW?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                            <iframe loading="lazy" style="border-radius:2px" src="https://open.spotify.com/embed/album/7cGeoHNAuQjOGDY3eBnbgW?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
                         </div>
                     </div>
 
                     <div class="work-item" data-roles="songwriter keyboardist bassist">
                         <div style="aspect-ratio: 1/1; overflow: hidden; background: #111111; position: relative;">
-                            <iframe src="https://open.spotify.com/embed/track/0pbpZ9BrNUSbvjUQ2CxBEp?utm_source=generator&theme=0" width="100%" height="100%" style="border:none; position:absolute; top:0; left:0; pointer-events:none;" loading="lazy"></iframe>
+                            <iframe loading="lazy" src="https://open.spotify.com/embed/track/0pbpZ9BrNUSbvjUQ2CxBEp?utm_source=generator&theme=0" width="100%" height="100%" style="border:none; position:absolute; top:0; left:0; pointer-events:none;" loading="lazy"></iframe>
                         </div>
                         <div class="info">
                             <h3>lifelong</h3>
@@ -1109,14 +1127,14 @@
                             <div class="meta" style="margin-top: 6px; font-size: 11px; letter-spacing: 0.06em;">Songwriter · Keyboardist · Bassist</div>
                         </div>
                         <div style="padding: 0 20px 20px;">
-                            <iframe style="border-radius:2px" src="https://open.spotify.com/embed/track/0pbpZ9BrNUSbvjUQ2CxBEp?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                            <iframe loading="lazy" style="border-radius:2px" src="https://open.spotify.com/embed/track/0pbpZ9BrNUSbvjUQ2CxBEp?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
                         </div>
                     </div>
                 </div>
 
                 <div style="margin-top: 80px; max-width: 800px;">
                     <div class="section-title">All Works</div>
-                    <iframe style="border-radius:2px" src="https://open.spotify.com/embed/playlist/16E8Jz3mdN03rhoy503aOj?utm_source=generator&theme=0" width="100%" height="800" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                    <iframe loading="lazy" style="border-radius:2px" src="https://open.spotify.com/embed/playlist/16E8Jz3mdN03rhoy503aOj?utm_source=generator&theme=0" width="100%" height="800" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
                 </div>
             </section>
 
@@ -1127,67 +1145,67 @@
 
                     <div>
                         <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 2px; background: #080808;">
-                            <iframe src="https://www.youtube.com/embed/MH2V2tdHbSE" title="Performance 1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
+                            <iframe loading="lazy" src="https://www.youtube.com/embed/MH2V2tdHbSE" title="Performance 1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
                         </div>
                     </div>
 
                     <div>
                         <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 2px; background: #080808;">
-                            <iframe src="https://www.youtube.com/embed/BD6PwzlBVRc" title="Performance 2" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
+                            <iframe loading="lazy" src="https://www.youtube.com/embed/BD6PwzlBVRc" title="Performance 2" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
                         </div>
                     </div>
 
                     <div>
                         <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 2px; background: #080808;">
-                            <iframe src="https://www.youtube.com/embed/uYGPhTm55js" title="Performance 3" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
+                            <iframe loading="lazy" src="https://www.youtube.com/embed/uYGPhTm55js" title="Performance 3" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
                         </div>
                     </div>
 
                     <div>
                         <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 2px; background: #080808;">
-                            <iframe src="https://www.youtube.com/embed/Uad2C_F0OUc" title="Performance 4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
+                            <iframe loading="lazy" src="https://www.youtube.com/embed/Uad2C_F0OUc" title="Performance 4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
                         </div>
                     </div>
 
                     <div>
                         <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 2px; background: #080808;">
-                            <iframe src="https://www.youtube.com/embed/5OnvQc-TL3k" title="Performance 5" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
+                            <iframe loading="lazy" src="https://www.youtube.com/embed/5OnvQc-TL3k" title="Performance 5" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
                         </div>
                     </div>
 
                     <div>
                         <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 2px; background: #080808;">
-                            <iframe src="https://www.youtube.com/embed/xzj4sUu62mI" title="Performance 6" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
+                            <iframe loading="lazy" src="https://www.youtube.com/embed/xzj4sUu62mI" title="Performance 6" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
                         </div>
                     </div>
 
                     <div>
                         <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 2px; background: #080808;">
-                            <iframe src="https://www.youtube.com/embed/hwoPVrgXcAA" title="Performance 7" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
+                            <iframe loading="lazy" src="https://www.youtube.com/embed/hwoPVrgXcAA" title="Performance 7" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
                         </div>
                     </div>
 
                     <div>
                         <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 2px; background: #080808;">
-                            <iframe src="https://www.youtube.com/embed/oEHOvVE_sf0" title="Performance 8" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
+                            <iframe loading="lazy" src="https://www.youtube.com/embed/oEHOvVE_sf0" title="Performance 8" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
                         </div>
                     </div>
 
                     <div>
                         <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 2px; background: #080808;">
-                            <iframe src="https://www.youtube.com/embed/IU2KJw9Pajw" title="Performance 9" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
+                            <iframe loading="lazy" src="https://www.youtube.com/embed/IU2KJw9Pajw" title="Performance 9" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
                         </div>
                     </div>
 
                     <div>
                         <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 2px; background: #080808;">
-                            <iframe src="https://www.youtube.com/embed/J_dE6TuXK44" title="Performance 10" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
+                            <iframe loading="lazy" src="https://www.youtube.com/embed/J_dE6TuXK44" title="Performance 10" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
                         </div>
                     </div>
 
                     <div>
                         <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 2px; background: #080808;">
-                            <iframe src="https://www.youtube.com/embed/DCx16sdP1IQ" title="Performance 11" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
+                            <iframe loading="lazy" src="https://www.youtube.com/embed/DCx16sdP1IQ" title="Performance 11" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
                         </div>
                     </div>
 
@@ -1204,7 +1222,7 @@
                 </div>
 
                 <div id="production-services" class="service-content">
-                    <h3 style="font-size: 11px; font-weight: 400; margin-bottom: 28px; text-transform: uppercase; letter-spacing: 0.2em; color: #444444;"><span class="lang-en">Production Services</span><span class="lang-kr" style="display:none;">프로덕션 서비스</span></h3>
+                    <h3 style="font-size: 11px; font-weight: 400; margin-bottom: 28px; text-transform: uppercase; letter-spacing: 0.2em; color: #888888;"><span class="lang-en">Production Services</span><span class="lang-kr" style="display:none;">프로덕션 서비스</span></h3>
                     <div style="display: grid; gap: 20px; max-width: 720px;">
                         <div style="padding: 20px; background: #0a0a0a; border-radius: 8px; border: 1px solid #1a1a1a;">
                             <h4 style="font-size: 16px; color: #ffffff; margin-bottom: 8px;"><span class="lang-en">Songwriting</span><span class="lang-kr" style="display:none;">작곡</span></h4>
@@ -1241,7 +1259,7 @@
                     </div>
 
                     <div style="margin-top: 60px; padding-top: 40px; border-top: 1px solid #1a1a1a;">
-                        <h3 style="font-size: 11px; font-weight: 400; margin-bottom: 28px; text-transform: uppercase; letter-spacing: 0.2em; color: #444444;"><span class="lang-en">Tools & Equipment</span><span class="lang-kr" style="display:none;">사용 장비</span></h3>
+                        <h3 style="font-size: 11px; font-weight: 400; margin-bottom: 28px; text-transform: uppercase; letter-spacing: 0.2em; color: #888888;"><span class="lang-en">Tools & Equipment</span><span class="lang-kr" style="display:none;">사용 장비</span></h3>
                         
                         <div style="margin-bottom: 40px; max-width: 720px;">
                             <h4 style="font-size: 16px; color: #ffffff; margin-bottom: 16px;">DAW</h4>
@@ -1289,7 +1307,7 @@
                 </div>
 
                 <div id="education-services" class="service-content" style="display: none;">
-                    <h3 style="font-size: 11px; font-weight: 400; margin-bottom: 28px; text-transform: uppercase; letter-spacing: 0.2em; color: #444444;"><span class="lang-en">Education</span><span class="lang-kr" style="display:none;">레슨</span></h3>
+                    <h3 style="font-size: 11px; font-weight: 400; margin-bottom: 28px; text-transform: uppercase; letter-spacing: 0.2em; color: #888888;"><span class="lang-en">Education</span><span class="lang-kr" style="display:none;">레슨</span></h3>
                     
                     <div style="margin-bottom: 40px; padding: 20px; background: #0a0a0a; border-radius: 8px; border: 1px solid #1a1a1a; max-width: 720px;">
                         <h4 style="font-size: 16px; color: #ffffff; margin-bottom: 12px;"><span class="lang-en">Piano Lesson Application</span><span class="lang-kr" style="display:none;">피아노 레슨 신청</span></h4>
@@ -1328,7 +1346,7 @@
                 </div>
 
                 <div id="testimonials-services" class="service-content" style="display: none;">
-                    <h3 style="font-size: 11px; font-weight: 400; margin-bottom: 28px; text-transform: uppercase; letter-spacing: 0.2em; color: #444444;">Testimonials</h3>
+                    <h3 style="font-size: 11px; font-weight: 400; margin-bottom: 28px; text-transform: uppercase; letter-spacing: 0.2em; color: #888888;">Testimonials</h3>
                     
                     <div style="margin-bottom: 40px; padding: 20px; background: #0a0a0a; border-radius: 8px; border: 1px solid #1a1a1a; max-width: 720px;">
                         <h4 style="font-size: 16px; color: #ffffff; margin-bottom: 12px;">Share Your Experience</h4>
@@ -1367,43 +1385,32 @@
 
             <section id="gallery" style="margin-top: 0;">
                 <div class="section-title">Gallery</div>
-                <p style="font-size: 13px; color: #444444; margin-bottom: 48px; letter-spacing: 0.03em;">Live performances, teaching sessions, and studio moments.</p>
+                <p style="font-size: 13px; color: #888888; margin-bottom: 48px; letter-spacing: 0.03em;">Live performances, teaching sessions, and studio moments.</p>
 
                 <div style="columns: 4; column-gap: 10px;" id="gallery-grid"></div>
 
+                <script src="images/gallery.js"></script>
                 <script>
                 (function() {
                     const grid = document.getElementById('gallery-grid');
                     const allSrcs = [];
 
-                    function tryFormats(n, formats, fi) {
-                        if (n > 300) return;
-                        if (fi >= formats.length) {
-                            tryFormats(n + 1, formats, 0);
-                            return;
-                        }
-                        const src = `images/photo-${n}.${formats[fi]}`;
-                        const img = new Image();
-                        img.onload = function() {
-                            const div = document.createElement('div');
-                            div.className = 'gallery-item';
-                            const i = document.createElement('img');
-                            i.src = src;
-                            i.alt = `Photo ${n}`;
-                            i.dataset.index = allSrcs.length;
-                            allSrcs.push(src);
-                            i.onclick = function() { openLightboxAuto(parseInt(this.dataset.index)); };
-                            div.appendChild(i);
-                            grid.appendChild(div);
-                            tryFormats(n + 1, formats, 0);
-                        };
-                        img.onerror = function() {
-                            tryFormats(n, formats, fi + 1);
-                        };
-                        img.src = src;
-                    }
-
-                    tryFormats(1, ['png', 'jpg', 'jpeg'], 0);
+                    (window.GALLERY || []).forEach(function(photo, index) {
+                        const div = document.createElement('div');
+                        div.className = 'gallery-item';
+                        const i = document.createElement('img');
+                        i.loading = 'lazy';
+                        i.decoding = 'async';
+                        i.width = photo.w;
+                        i.height = photo.h;
+                        i.style.height = 'auto';
+                        i.src = `images/web/photo-${photo.n}-s.webp`;
+                        i.alt = `Photo ${photo.n}`;
+                        allSrcs.push(`images/web/photo-${photo.n}-l.webp`);
+                        i.onclick = function() { openLightboxAuto(index); };
+                        div.appendChild(i);
+                        grid.appendChild(div);
+                    });
 
                     window.openLightboxAuto = function(index) {
                         window._galleryIndex = index;
@@ -1450,7 +1457,7 @@
                 <div class="section-title">EN</div>
                 
                 <div style="margin-top: 30px; max-width: 720px;">
-                    <h3 style="font-size: 11px; font-weight: 400; margin-bottom: 24px; text-transform: uppercase; letter-spacing: 0.2em; color: #444444;">Education</h3>
+                    <h3 style="font-size: 11px; font-weight: 400; margin-bottom: 24px; text-transform: uppercase; letter-spacing: 0.2em; color: #888888;">Education</h3>
                     <div style="margin-bottom: 16px;">
                         <span style="font-size: 14px; color: #888888;">2024-2025</span>
                         <p style="font-size: 15px; line-height: 2; color: #888888; font-weight: 300; margin: 4px 0 0 0;">Berklee College of Music, NYC  <span style="color: #888888;">MA in Songwriting and Production</span></p>
@@ -1464,7 +1471,7 @@
                         <p style="font-size: 15px; line-height: 2; color: #888888; font-weight: 300; margin: 4px 0 0 0;">Seoul Institute of the Arts  <span style="color: #888888;">Associate Degree in Applied Music, Jazz Trombone</span></p>
                     </div>
                     
-                    <h3 style="font-size: 11px; font-weight: 400; margin-bottom: 24px; text-transform: uppercase; letter-spacing: 0.2em; color: #444444;">Work Experience</h3>
+                    <h3 style="font-size: 11px; font-weight: 400; margin-bottom: 24px; text-transform: uppercase; letter-spacing: 0.2em; color: #888888;">Work Experience</h3>
                     <div style="margin-bottom: 16px;">
                         <span style="font-size: 14px; color: #888888;">2026-Present</span>
                         <p style="font-size: 15px; line-height: 2; color: #888888; font-weight: 300; margin: 4px 0 0 0;">Clef Company  <span style="color: #888888;">Music Producer, Songwriter</span></p>
@@ -1478,7 +1485,7 @@
                         <p style="font-size: 15px; line-height: 2; color: #888888; font-weight: 300; margin: 4px 0 0 0;">Freelance  <span style="color: #888888;">Produced over 40 K-pop albums and commercial music</span></p>
                     </div>
                     
-                    <h3 style="font-size: 11px; font-weight: 400; margin-bottom: 24px; text-transform: uppercase; letter-spacing: 0.2em; color: #444444;">Teaching Experience</h3>
+                    <h3 style="font-size: 11px; font-weight: 400; margin-bottom: 24px; text-transform: uppercase; letter-spacing: 0.2em; color: #888888;">Teaching Experience</h3>
                     <div style="margin-bottom: 16px;">
                         <span style="font-size: 14px; color: #888888;">2024-2025</span>
                         <p style="font-size: 15px; line-height: 2; color: #888888; font-weight: 300; margin: 4px 0 0 0;">Sejong Institute of Music and Arts, Seoul  <span style="color: #888888;">Music Production Instructor</span></p>
@@ -1496,7 +1503,7 @@
                         <p style="font-size: 15px; line-height: 2; color: #888888; font-weight: 300; margin: 4px 0 0 0;">Washington Institute of Music and Arts, Herndon, VA  <span style="color: #888888;">Keyboard, Bass Instructor</span></p>
                     </div>
                     
-                    <h3 style="font-size: 11px; font-weight: 400; margin-bottom: 24px; text-transform: uppercase; letter-spacing: 0.2em; color: #444444;">Ministry Background</h3>
+                    <h3 style="font-size: 11px; font-weight: 400; margin-bottom: 24px; text-transform: uppercase; letter-spacing: 0.2em; color: #888888;">Ministry Background</h3>
                     <div style="margin-bottom: 16px;">
                         <span style="font-size: 14px; color: #888888;">2023-Present</span>
                         <p style="font-size: 15px; line-height: 2; color: #888888; font-weight: 300; margin: 4px 0 0 0;">Open Door Presbyterian Church, Herndon, VA  <span style="color: #888888;">Keyboardist, Bassist</span></p>
@@ -1514,7 +1521,7 @@
                         <p style="font-size: 15px; line-height: 2; color: #888888; font-weight: 300; margin: 4px 0 0 0;">Somang Church, Seoul  <span style="color: #888888;">Trombonist</span></p>
                     </div>
                     
-                    <h3 style="font-size: 11px; font-weight: 400; margin-bottom: 24px; text-transform: uppercase; letter-spacing: 0.2em; color: #444444;">Awards</h3>
+                    <h3 style="font-size: 11px; font-weight: 400; margin-bottom: 24px; text-transform: uppercase; letter-spacing: 0.2em; color: #888888;">Awards</h3>
                     <div style="margin-bottom: 16px;">
                         <span style="font-size: 14px; color: #888888;">2023</span>
                         <p style="font-size: 15px; line-height: 2; color: #888888; font-weight: 300; margin: 4px 0 0 0;">Global K-Gospel Competition, CTS TV  <span style="color: #888888;">1st place</span></p>
@@ -1531,7 +1538,7 @@
 
                 <div style="margin-top: 60px; padding-top: 40px; border-top: 1px solid #1a1a1a; max-width: 720px;">
                     <div class="section-title">KOR</div>
-                    <h3 style="font-size: 11px; font-weight: 400; margin-bottom: 24px; text-transform: uppercase; letter-spacing: 0.2em; color: #444444; margin-top: 40px;">학력</h3>
+                    <h3 style="font-size: 11px; font-weight: 400; margin-bottom: 24px; text-transform: uppercase; letter-spacing: 0.2em; color: #888888; margin-top: 40px;">학력</h3>
                     <div style="margin-bottom: 16px;">
                         <span style="font-size: 14px; color: #888888;">2024-2025</span>
                         <p style="font-size: 15px; line-height: 2; color: #888888; font-weight: 300; margin: 4px 0 0 0;">Berklee College of Music, NYC  <span style="color: #888888;">작곡 및 프로덕션 석사</span></p>
@@ -1545,7 +1552,7 @@
                         <p style="font-size: 15px; line-height: 2; color: #888888; font-weight: 300; margin: 4px 0 0 0;">서울예술대학교  <span style="color: #888888;">실용음악 전문학사, 재즈 트롬본 전공</span></p>
                     </div>
                     
-                    <h3 style="font-size: 11px; font-weight: 400; margin-bottom: 24px; text-transform: uppercase; letter-spacing: 0.2em; color: #444444;">경력</h3>
+                    <h3 style="font-size: 11px; font-weight: 400; margin-bottom: 24px; text-transform: uppercase; letter-spacing: 0.2em; color: #888888;">경력</h3>
                     <div style="margin-bottom: 16px;">
                         <span style="font-size: 14px; color: #888888;">2026-현재</span>
                         <p style="font-size: 15px; line-height: 2; color: #888888; font-weight: 300; margin: 4px 0 0 0;">Clef Company  <span style="color: #888888;">음악 프로듀서, 작곡가</span></p>
@@ -1559,7 +1566,7 @@
                         <p style="font-size: 15px; line-height: 2; color: #888888; font-weight: 300; margin: 4px 0 0 0;">프리랜서  <span style="color: #888888;">40개 이상의 K-pop 앨범 및 상업 음악 프로듀싱</span></p>
                     </div>
                     
-                    <h3 style="font-size: 11px; font-weight: 400; margin-bottom: 24px; text-transform: uppercase; letter-spacing: 0.2em; color: #444444;">강의 경력</h3>
+                    <h3 style="font-size: 11px; font-weight: 400; margin-bottom: 24px; text-transform: uppercase; letter-spacing: 0.2em; color: #888888;">강의 경력</h3>
                     <div style="margin-bottom: 16px;">
                         <span style="font-size: 14px; color: #888888;">2024-2025</span>
                         <p style="font-size: 15px; line-height: 2; color: #888888; font-weight: 300; margin: 4px 0 0 0;">세종음악원, 서울  <span style="color: #888888;">음악 프로덕션 강사</span></p>
@@ -1577,7 +1584,7 @@
                         <p style="font-size: 15px; line-height: 2; color: #888888; font-weight: 300; margin: 4px 0 0 0;">Washington Institute of Music and Arts, 버지니아  <span style="color: #888888;">키보드, 베이스 강사</span></p>
                     </div>
                     
-                    <h3 style="font-size: 11px; font-weight: 400; margin-bottom: 24px; text-transform: uppercase; letter-spacing: 0.2em; color: #444444;">사역 경력</h3>
+                    <h3 style="font-size: 11px; font-weight: 400; margin-bottom: 24px; text-transform: uppercase; letter-spacing: 0.2em; color: #888888;">사역 경력</h3>
                     <div style="margin-bottom: 16px;">
                         <span style="font-size: 14px; color: #888888;">2023-현재</span>
                         <p style="font-size: 15px; line-height: 2; color: #888888; font-weight: 300; margin: 4px 0 0 0;">열린문장로교회, 버지니아  <span style="color: #888888;">키보디스트, 베이시스트</span></p>
@@ -1595,7 +1602,7 @@
                         <p style="font-size: 15px; line-height: 2; color: #888888; font-weight: 300; margin: 4px 0 0 0;">소망교회, 서울  <span style="color: #888888;">트럼보니스트</span></p>
                     </div>
                     
-                    <h3 style="font-size: 11px; font-weight: 400; margin-bottom: 24px; text-transform: uppercase; letter-spacing: 0.2em; color: #444444;">수상 경력</h3>
+                    <h3 style="font-size: 11px; font-weight: 400; margin-bottom: 24px; text-transform: uppercase; letter-spacing: 0.2em; color: #888888;">수상 경력</h3>
                     <div style="margin-bottom: 16px;">
                         <span style="font-size: 14px; color: #888888;">2023</span>
                         <p style="font-size: 15px; line-height: 2; color: #888888; font-weight: 300; margin: 4px 0 0 0;">Global K-Gospel Competition, CTS TV  <span style="color: #888888;">1위</span></p>
@@ -1619,33 +1626,33 @@
 
                     <div style="display: grid; gap: 0; margin-bottom: 64px;">
                         <a href="mailto:nathanhanmusic@gmail.com" style="display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid #111111; text-decoration: none; color: var(--text); transition: opacity 0.2s;" onmouseover="this.style.opacity='0.6'" onmouseout="this.style.opacity='1'">
-                            <span style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #444444;">Email</span>
+                            <span style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #888888;">Email</span>
                             <span style="font-size: 14px; color: #888888;">nathanhanmusic@gmail.com</span>
                         </a>
                         <a href="tel:+12404401122" style="display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid #111111; text-decoration: none; color: var(--text); transition: opacity 0.2s;" onmouseover="this.style.opacity='0.6'" onmouseout="this.style.opacity='1'">
-                            <span style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #444444;">Phone</span>
+                            <span style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #888888;">Phone</span>
                             <span style="font-size: 14px; color: #888888;">+1 240 440 1122</span>
                         </a>
                         <a href="https://instagram.com/nathan_artkive" target="_blank" style="display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid #111111; text-decoration: none; color: var(--text); transition: opacity 0.2s;" onmouseover="this.style.opacity='0.6'" onmouseout="this.style.opacity='1'">
-                            <span style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #444444;">Instagram</span>
+                            <span style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #888888;">Instagram</span>
                             <span style="font-size: 14px; color: #888888;">@nathan_artkive</span>
                         </a>
                         <a href="https://www.linkedin.com/in/nathan-han-391ba8231/" target="_blank" style="display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid #111111; text-decoration: none; color: var(--text); transition: opacity 0.2s;" onmouseover="this.style.opacity='0.6'" onmouseout="this.style.opacity='1'">
-                            <span style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #444444;">LinkedIn</span>
+                            <span style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #888888;">LinkedIn</span>
                             <span style="font-size: 14px; color: #888888;">Nathan Han</span>
                         </a>
                         <a href="https://www.youtube.com/@nathanhan1990" target="_blank" style="display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid #111111; text-decoration: none; color: var(--text); transition: opacity 0.2s;" onmouseover="this.style.opacity='0.6'" onmouseout="this.style.opacity='1'">
-                            <span style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #444444;">YouTube</span>
+                            <span style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #888888;">YouTube</span>
                             <span style="font-size: 14px; color: #888888;">@nathanhan1990</span>
                         </a>
                         <a href="https://nathanhanmusic.com" style="display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid #111111; text-decoration: none; color: var(--text); transition: opacity 0.2s;" onmouseover="this.style.opacity='0.6'" onmouseout="this.style.opacity='1'">
-                            <span style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #444444;">Website</span>
+                            <span style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #888888;">Website</span>
                             <span style="font-size: 14px; color: #888888;">nathanhanmusic.com</span>
                         </a>
                     </div>
 
                     <div style="padding-top: 32px; border-top: 1px solid #111111;">
-                        <p style="font-size: 11px; color: #333333; letter-spacing: 0.1em;">NYC · DC · Seoul · ©2026 Nathan Han.</p>
+                        <p style="font-size: 11px; color: #888888; letter-spacing: 0.1em;">NYC · DC · Seoul · ©2026 Nathan Han.</p>
                     </div>
                 </div>
             </section>
